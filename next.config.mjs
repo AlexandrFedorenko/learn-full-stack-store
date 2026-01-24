@@ -8,7 +8,7 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'ibbdetibjuzwrprbiayt.supabase.co',
+        hostname: 'yinajkjlyqkkceqpiafl.supabase.co',
       },
       {
         protocol: 'https',
