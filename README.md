@@ -3,13 +3,13 @@
 Minimal learning project. Shows which technologies and patterns were used.
 
 Technologies used
-- Next.js (App Router)
-- React (server + client components)
+- Next.js
+- React
 - TypeScript
-- Prisma (database)
+- Prisma
 - Tailwind CSS
 - shadcn/ui components
-- Supabase (optional — image storage)
+- Supabase
 - Clerk
 
 Purpose
