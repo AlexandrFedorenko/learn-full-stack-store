@@ -1,0 +1,191 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  moduleFormat    = "cjs"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [vector]
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  EXPIRED
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  avatarUrl    String?
+  role         Role      @default(USER)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+  favorites    Favorite[]
+  reviews      Review[]
+  cart         Cart?
+  orders       Order[]
+  products     Product[]
+}
+
+/// Refresh-token session. Token is stored hashed; rotated on every refresh.
+model Session {
+  id         String    @id @default(uuid())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+  tokenHash  String    @unique
+  /// all sessions created by rotating one login share a family (reuse detection)
+  family     String
+  userAgent  String?
+  ip         String?
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+  @@index([family])
+}
+
+model Product {
+  id             String                 @id @default(uuid())
+  name           String
+  company        String
+  description    String
+  featured       Boolean                @default(false)
+  image          String
+  price          Int
+  stock          Int                    @default(0)
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+  createdBy      User?                  @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdById    String?
+  /// pgvector embedding of name+company+description (dimension depends on model)
+  embedding      Unsupported("vector")?
+  embeddingModel String?
+  reviewSummary  ReviewSummary?
+  favorites      Favorite[]
+  reviews        Review[]
+  cartItems      CartItem[]
+  orderItems     OrderItem[]
+
+  @@index([featured])
+}
+
+model Favorite {
+  id        String   @id @default(uuid())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId String
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, productId])
+  @@index([productId])
+}
+
+/// AI-generated digest of a product's reviews
+model ReviewSummary {
+  productId   String   @id
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  summary     String
+  pros        String[]
+  cons        String[]
+  reviewCount Int
+  model       String
+  updatedAt   DateTime @updatedAt
+}
+
+model Cart {
+  id             String     @id @default(uuid())
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId         String     @unique
+  items          CartItem[]
+  reminderSentAt DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String   @id @default(uuid())
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  cartId    String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId String
+  amount    Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([cartId, productId])
+}
+
+model Order {
+  id                String      @id @default(uuid())
+  user              User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId            String
+  status            OrderStatus @default(PENDING)
+  items             OrderItem[]
+  products          Int         @default(0)
+  cartTotal         Int         @default(0)
+  tax               Int         @default(0)
+  shipping          Int         @default(0)
+  orderTotal        Int         @default(0)
+  email             String
+  paymentProvider   String?
+  paymentSessionId  String?     @unique
+  /// stock is reserved until this moment; an expiry job releases it
+  expiresAt         DateTime?
+  paidAt            DateTime?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  @@index([userId, status])
+  @@index([status, createdAt])
+}
+
+/// Snapshot of a product at purchase time
+model OrderItem {
+  id        String   @id @default(uuid())
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId   String
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productId String?
+  name      String
+  image     String
+  price     Int
+  amount    Int
+}
+
+/// Idempotency log for payment-provider webhooks
+model ProcessedWebhookEvent {
+  id          String   @id
+  provider    String
+  type        String
+  processedAt DateTime @default(now())
+}

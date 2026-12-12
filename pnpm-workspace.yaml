@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+  argon2: true
+  esbuild: true
+  sharp: true
+  msgpackr-extract: true
+  unrs-resolver: true
+  '@parcel/watcher': true
+  '@nestjs/core': true
+  '@scarf/scarf': false
