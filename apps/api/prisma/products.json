@@ -1,0 +1,202 @@
+[
+  {
+    "name": "avant-garde lamp",
+    "company": "Modenza",
+    "price": 100,
+    "featured": true,
+    "stock": 14,
+    "image": "https://images.pexels.com/photos/943150/pexels-photo-943150.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "lamp",
+    "description": "A sculptural table lamp with a matte white shade and a slim metal stem. Gives off a warm, diffused glow that is perfect for a bedside table, a reading nook or a minimalist desk. Uses a standard E27 bulb and has an inline switch on the fabric cord."
+  },
+  {
+    "name": "chic chair",
+    "company": "Luxora",
+    "price": 200,
+    "featured": true,
+    "stock": 9,
+    "image": "https://images.pexels.com/photos/5705090/pexels-photo-5705090.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "chair",
+    "description": "An elegant accent chair with a curved backrest, soft upholstered seat and tapered solid wood legs. Works as a dining chair, a vanity seat or a stylish corner piece in the living room. Stain-resistant fabric that is easy to clean."
+  },
+  {
+    "name": "comfy bed",
+    "company": "Homestead",
+    "price": 300,
+    "featured": true,
+    "stock": 6,
+    "image": "https://images.pexels.com/photos/1034584/pexels-photo-1034584.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "bed",
+    "description": "A cozy queen-size bed frame with a padded headboard and sturdy slatted base, no box spring needed. Neutral linen-look fabric fits Scandinavian and farmhouse bedrooms alike. Quiet, squeak-free construction and tool-free assembly in about twenty minutes."
+  },
+  {
+    "name": "contemporary sofa",
+    "company": "Comfora",
+    "price": 400,
+    "featured": false,
+    "stock": 7,
+    "image": "https://images.pexels.com/photos/1571459/pexels-photo-1571459.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "sofa",
+    "description": "A clean-lined three-seat sofa with deep seats, plush foam cushions and removable washable covers. Compact footprint that fits small apartments while still seating three adults comfortably. Solid pine frame and black metal legs."
+  },
+  {
+    "name": "brass task floor lamp",
+    "company": "Lumina",
+    "price": 129,
+    "featured": false,
+    "stock": 18,
+    "image": "https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "lamp",
+    "description": "An adjustable floor lamp with a black metal dome shade and brushed brass details. The articulated arm lets you point light exactly where you need it: over an armchair for reading or above a work desk. Weighted base keeps it stable."
+  },
+  {
+    "name": "rustic windsor chair",
+    "company": "Oakridge",
+    "price": 89,
+    "featured": false,
+    "stock": 22,
+    "image": "https://images.pexels.com/photos/116910/pexels-photo-116910.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "chair",
+    "description": "A classic Windsor spindle-back chair made from reclaimed solid wood with a hand-rubbed oil finish. Rustic, durable and timeless, great around a farmhouse dining table, in the kitchen or on a covered porch."
+  },
+  {
+    "name": "patterned accent chair set",
+    "company": "Vivido",
+    "price": 260,
+    "featured": false,
+    "stock": 5,
+    "image": "https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "chair",
+    "description": "A pair of playful accent chairs upholstered in bold orange and teal patterned fabric, with a matching hairpin side table. Brings color and personality to a bright living room, a cafe corner or a creative studio."
+  },
+  {
+    "name": "lavender upholstered bed",
+    "company": "Homestead",
+    "price": 540,
+    "featured": false,
+    "stock": 4,
+    "image": "https://images.pexels.com/photos/1743229/pexels-photo-1743229.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "bed",
+    "description": "A king-size bed with a tall quilted headboard in soft lavender-grey velvet. Hotel-style comfort with a strong steel and wood frame and under-bed clearance for storage boxes. Creates a calm, romantic bedroom."
+  },
+  {
+    "name": "cognac leather sofa",
+    "company": "Luxora",
+    "price": 1290,
+    "featured": true,
+    "stock": 3,
+    "image": "https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "sofa",
+    "description": "A mid-century modern two-seat sofa in full-grain cognac leather that develops a beautiful patina over time. Slim arms, low profile and black steel legs. A statement piece for a loft, office lounge or living room."
+  },
+  {
+    "name": "emerald loft sofa",
+    "company": "Urbanest",
+    "price": 980,
+    "featured": false,
+    "stock": 6,
+    "image": "https://images.pexels.com/photos/1918291/pexels-photo-1918291.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "sofa",
+    "description": "A deep green velvet sofa designed for industrial lofts and brick-wall living rooms. Generous seat depth for lounging, feather-blend back cushions and a kiln-dried hardwood frame built to last."
+  },
+  {
+    "name": "ergonomic mesh office chair",
+    "company": "Ergoline",
+    "price": 240,
+    "featured": false,
+    "stock": 25,
+    "image": "https://images.pexels.com/photos/1957477/pexels-photo-1957477.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "chair",
+    "description": "An ergonomic office chair with a breathable mesh back, adjustable lumbar support, height-adjustable armrests and a smooth tilt mechanism. Keeps you comfortable through long work-from-home days. Quiet casters safe for hardwood floors."
+  },
+  {
+    "name": "walnut sideboard",
+    "company": "Oakridge",
+    "price": 620,
+    "featured": false,
+    "stock": 8,
+    "image": "https://images.pexels.com/photos/271816/pexels-photo-271816.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "storage",
+    "description": "A low walnut-veneer sideboard with four soft-close drawers and plenty of storage for dishes, linens or media. Doubles as a TV stand or entryway console. Mid-century styling with clean handleless fronts."
+  },
+  {
+    "name": "counter height bar stools",
+    "company": "Urbanest",
+    "price": 180,
+    "featured": false,
+    "stock": 30,
+    "image": "https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "chair",
+    "description": "A set of two counter-height bar stools with cushioned seats and a footrest ring, made for kitchen islands and breakfast bars. Slim black metal frame that pairs well with white modern kitchens."
+  },
+  {
+    "name": "sculptural dining chair",
+    "company": "Modenza",
+    "price": 150,
+    "featured": false,
+    "stock": 2,
+    "image": "https://images.pexels.com/photos/2762247/pexels-photo-2762247.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "chair",
+    "description": "A striking black dining chair with an intertwined, sculptural backrest molded from durable polypropylene. Stackable, lightweight and suitable for indoor or outdoor dining areas. Wipe clean in seconds."
+  },
+  {
+    "name": "modular corner sectional",
+    "company": "Comfora",
+    "price": 1450,
+    "featured": false,
+    "stock": 4,
+    "image": "https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "sofa",
+    "description": "A large L-shaped modular sectional with adjustable headrests and a chaise. Rearrange the modules to fit your room. Ideal for family movie nights, it seats five and has durable, pet-friendly performance fabric in charcoal grey."
+  },
+  {
+    "name": "ivory chesterfield sofa",
+    "company": "Regalia",
+    "price": 1190,
+    "featured": false,
+    "stock": 0,
+    "image": "https://images.pexels.com/photos/3757055/pexels-photo-3757055.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "sofa",
+    "description": "A timeless Chesterfield sofa with deep button tufting, rolled arms and turned wooden feet, upholstered in ivory textured fabric. Classic elegance for a formal living room or a bright reading room."
+  },
+  {
+    "name": "boucle lounge armchair",
+    "company": "Nordhem",
+    "price": 430,
+    "featured": false,
+    "stock": 11,
+    "image": "https://images.pexels.com/photos/3965534/pexels-photo-3965534.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "chair",
+    "description": "A cloud-like lounge armchair wrapped in cream boucle fabric with a low, rounded silhouette. Super soft and cozy, perfect for a quiet reading corner or a minimalist Scandinavian living room."
+  },
+  {
+    "name": "green velvet sofa",
+    "company": "Vivido",
+    "price": 890,
+    "featured": true,
+    "stock": 9,
+    "image": "https://images.pexels.com/photos/4846097/pexels-photo-4846097.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "sofa",
+    "description": "A luxurious three-seat sofa in forest green velvet with slim brass-tipped legs and plump back cushions. Rich color that makes a living room feel warm and inviting. Easy to pair with wood, marble and gold accents."
+  },
+  {
+    "name": "low platform bed",
+    "company": "Nordhem",
+    "price": 720,
+    "featured": false,
+    "stock": 7,
+    "image": "https://images.pexels.com/photos/6489083/pexels-photo-6489083.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "bed",
+    "description": "A low-profile platform bed with a burgundy upholstered frame and an integrated medium-firm hybrid mattress. Japanese-inspired minimalism, sturdy wide slats and a quiet, wobble-free build."
+  },
+  {
+    "name": "trio pendant lights",
+    "company": "Lumina",
+    "price": 210,
+    "featured": false,
+    "stock": 15,
+    "image": "https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "category": "lamp",
+    "description": "A set of three glass globe pendant lights with adjustable cords and brushed nickel fittings. Designed to hang above a kitchen island or dining table, giving bright, even light with a modern look. Dimmable with compatible bulbs."
+  }
+]

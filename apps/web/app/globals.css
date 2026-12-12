@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* warm "furniture showroom" palette: cream paper, ink, terracotta */
+    --background: 36 33% 97%;
+    --foreground: 24 12% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 12% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 12% 10%;
+    --primary: 16 62% 44%;
+    --primary-foreground: 36 33% 97%;
+    --secondary: 33 28% 91%;
+    --secondary-foreground: 24 12% 14%;
+    --muted: 33 22% 92%;
+    --muted-foreground: 25 7% 40%;
+    --accent: 30 38% 90%;
+    --accent-foreground: 24 12% 14%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 16% 86%;
+    --input: 30 16% 84%;
+    --ring: 16 62% 44%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 24 10% 7%;
+    --foreground: 36 22% 93%;
+    --card: 24 9% 10%;
+    --card-foreground: 36 22% 93%;
+    --popover: 24 9% 10%;
+    --popover-foreground: 36 22% 93%;
+    --primary: 18 68% 58%;
+    --primary-foreground: 24 10% 7%;
+    --secondary: 24 7% 15%;
+    --secondary-foreground: 36 22% 93%;
+    --muted: 24 7% 14%;
+    --muted-foreground: 30 9% 63%;
+    --accent: 24 8% 17%;
+    --accent-foreground: 36 22% 93%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 24 7% 18%;
+    --input: 24 7% 20%;
+    --ring: 18 68% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
